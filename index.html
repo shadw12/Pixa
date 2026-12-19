@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXA — قادة التحالف ABANOZ</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (Latin/Cyrillic/CJK fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090b10',
+            surface: '#111622',
+            surface2: '#171f30',
+            crimson: '#E30A17',
+            crimsonDeep: '#8f0710',
+            gold: '#e5b84b',
+            goldSoft: '#f6dc8d',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #f3f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Turkish flag tactical backdrop */
+    .tr-tactical-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(227, 10, 23, 0.24), transparent 44%),
+        radial-gradient(circle at 16% 85%, rgba(229, 184, 75, 0.09), transparent 42%),
+        linear-gradient(155deg, #1b0509 0%, #0d0f17 42%, #07090e 100%);
+    }
+
+    .tr-tactical-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 90%);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 25, 39, 0.88), rgba(11, 15, 24, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .gold-frame {
+      border: 1px solid rgba(229, 184, 75, 0.28);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(246, 220, 141, 0.14);
+    }
+
+    .crimson-glow {
+      box-shadow: 0 0 0 1px rgba(227, 10, 23, 0.45), 0 10px 28px rgba(227, 10, 23, 0.25);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-crimson selection:text-white">
+  <!-- Turkish Flag Watermark + Tactical Grid -->
+  <div class="tr-tactical-bg" aria-hidden="true">
+    <svg class="absolute -left-24 top-1/2 h-[720px] w-[720px] -translate-y-1/2 opacity-[0.065]" viewBox="0 0 1200 800" fill="none">
+      <rect width="1200" height="800" fill="#E30A17" />
+      <circle cx="445" cy="400" r="200" fill="#ffffff" />
+      <circle cx="495" cy="400" r="160" fill="#E30A17" />
+      <polygon points="735,400 638,432 698,350 698,450 638,368" fill="#ffffff" />
+    </svg>
+  </div>
+  <div class="tr-tactical-grid" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 z-[70] hidden -translate-x-1/2 rounded-xl border border-gold/40 bg-surface2/95 px-5 py-3 text-sm font-bold text-white shadow-2xl backdrop-blur-md"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <!-- Brand + Leadership -->
+      <div class="flex items-center gap-3">
+        <div class="crimson-glow flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-crimson to-crimsonDeep text-white">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm0 4.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 6.2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-black tracking-wide text-white">PIXA</span>
+            <span class="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-extrabold text-goldSoft">TR</span>
+          </div>
+          <p id="navLeadership" class="text-xs font-semibold text-goldSoft/90">قادة التحالف ABANOZ</p>
+        </div>
+      </div>
+
+      <!-- Section Links -->
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a href="#events" id="navEvents" class="rounded-lg px-3.5 py-2 text-xs font-bold text-gray-300 transition hover:bg-white/5 hover:text-white">الأحداث</a>
+        <a href="#roster" id="navRoster" class="rounded-lg px-3.5 py-2 text-xs font-bold text-gray-300 transition hover:bg-white/5 hover:text-white">سجل الفيلق</a>
+      </nav>
+
+      <!-- Language Selector (8 languages) + Add Squad + Admin Lock -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="navAddSquadBtn" type="button" class="crimson-glow inline-flex items-center gap-1.5 rounded-xl bg-crimson px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-crimsonDeep">
+          <span>+</span>
+          <span id="navAddSquadLabel">إضافة فيلق</span>
+        </button>
+
+        <label for="langSelect" class="sr-only">Language</label>
+        <select id="langSelect" class="rounded-xl border border-white/15 bg-surface2 px-3 py-2 text-xs font-bold text-white outline-none transition focus:border-gold">
+          <option value="ar" selected>العربية (AR)</option>
+          <option value="tr">Türkçe (TR)</option>
+          <option value="en">English (EN)</option>
+          <option value="ru">Русский (RU)</option>
+          <option value="ja">日本語 (JA)</option>
+          <option value="ko">한국어 (KO)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="uk">Українська (UK)</option>
+        </select>
+
+        <button id="adminToggleBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-2 text-xs font-extrabold text-goldSoft transition hover:bg-gold/20">
+          <span id="adminDot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+          <span id="adminBtnLabel">دخول الإدارة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Control Strip (Visible only when unlocked) -->
+    <div id="adminStrip" class="hidden border-t border-gold/25 bg-obsidian/95">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="rounded bg-crimson px-2 py-0.5 font-black text-white">ADMIN</span>
+          <span id="adminStripTitle" class="font-bold text-goldSoft">وضع الإدارة مفعل</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportJsonBtn" type="button" class="rounded-lg border border-white/15 bg-surface2 px-3 py-1.5 text-xs font-bold text-white transition hover:border-gold/50">تصدير JSON</button>
+          <label class="cursor-pointer rounded-lg border border-white/15 bg-surface2 px-3 py-1.5 text-xs font-bold text-white transition hover:border-gold/50">
+            <span id="importJsonLabel">استيراد JSON</span>
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="seedEventsBtn" type="button" class="rounded-lg border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold text-goldSoft transition hover:bg-gold/20">أحداث افتراضية</button>
+          <button id="clearEventsBtn" type="button" class="rounded-lg border border-crimson/50 bg-crimson/15 px-3 py-1.5 text-xs font-bold text-red-200 transition hover:bg-crimson hover:text-white">مسح الأحداث</button>
+          <button id="clearRosterBtn" type="button" class="rounded-lg border border-crimson/50 bg-crimson/15 px-3 py-1.5 text-xs font-bold text-red-200 transition hover:bg-crimson hover:text-white">تصفير السجل</button>
+          <button id="logoutAdminBtn" type="button" class="rounded-lg bg-crimson px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-crimsonDeep">خروج</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
+    <!-- Hero Section -->
+    <section class="glass-card gold-frame relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-crimson/40 bg-crimson/15 px-3.5 py-1 text-xs font-extrabold text-red-200">
+            <span class="h-2 w-2 rounded-full bg-crimson"></span>
+            <span id="heroBadge">تحالف PIXA • انضباط وتفوق</span>
+          </div>
+          <h1 id="heroTitle" class="text-3xl font-black leading-tight text-white sm:text-5xl">
+            تحالف <span class="text-gold">PIXA</span> — غرفة قيادة الفيلق
+          </h1>
+          <p id="heroDesc" class="text-sm leading-relaxed text-gray-300 sm:text-base">
+            منصة تكتيكية تبدأ من الصفر لحساب قوة الفيلق الفعلية مع حفظ دائم للسجلات، ومتابعة أحداث اللعبة والتحالف، وحماية التعديل والحذف للإدارة فقط.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="heroAddSquadBtn" type="button" class="crimson-glow rounded-xl bg-crimson px-5 py-3 text-sm font-extrabold text-white transition hover:bg-crimsonDeep">
+              إضافة فيلق
+            </button>
+            <a href="#events" id="heroCtaSecondary" class="rounded-xl border border-gold/40 bg-gold/10 px-5 py-3 text-sm font-extrabold text-goldSoft transition hover:bg-gold/20">
+              استعراض الأحداث
+            </a>
+            <button id="heroExportBtn" type="button" class="rounded-xl border border-white/15 bg-surface2 px-4 py-3 text-sm font-bold text-gray-200 transition hover:border-gold/40">
+              تصدير JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:w-80">
+          <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-4">
+            <p id="heroLeaderLabel" class="text-[11px] font-bold text-gray-400">القيادة</p>
+            <p class="mt-1 text-base font-black text-goldSoft">ABANOZ</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-4">
+            <p id="heroModeLabel" class="text-[11px] font-bold text-gray-400">حالة الإدارة</p>
+            <p id="heroModeValue" class="mt-1 text-base font-black text-amber-300">قراءة فقط</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-KPI Strip (Open-ended, starts cleanly at 0) -->
+    <section aria-label="Key Metrics" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div class="glass-card rounded-2xl p-4">
+        <p id="kpiTotalPowerLabel" class="text-xs font-bold text-gray-400">إجمالي قوة الفيلق</p>
+        <p id="kpiTotalPower" class="tabular-nums mt-2 text-2xl font-black text-gold">0.0M</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <p id="kpiAvgPowerLabel" class="text-xs font-bold text-gray-400">متوسط قوة الفيلق</p>
+        <p id="kpiAvgPower" class="tabular-nums mt-2 text-2xl font-black text-white">0.0M</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <p id="kpiMembersLabel" class="text-xs font-bold text-gray-400">إجمالي اللاعبين</p>
+        <p id="kpiMembers" class="tabular-nums mt-2 text-2xl font-black text-white">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <p id="kpiMaxBaseLabel" class="text-xs font-bold text-gray-400">أعلى مستوى قاعدة</p>
+        <p id="kpiMaxBase" class="tabular-nums mt-2 text-2xl font-black text-goldSoft">0</p>
+      </div>
+      <div class="glass-card col-span-2 rounded-2xl p-4 sm:col-span-1">
+        <p id="kpiEventsLabel" class="text-xs font-bold text-gray-400">إجمالي الأحداث</p>
+        <p id="kpiEvents" class="tabular-nums mt-2 text-2xl font-black text-red-300">0</p>
+      </div>
+    </section>
+
+    <!-- Events Section (All / Game Events / Alliance Events) -->
+    <section id="events" class="space-y-5">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 id="eventsTitle" class="text-2xl font-black text-white">أحداث اللعبة والتحالف</h2>
+          <p id="eventsSubtitle" class="mt-1 text-sm text-gray-400">إدارة الأحداث متاحة حصراً للإداريين.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="eventTabsBar" class="inline-flex rounded-xl border border-white/10 bg-surface p-1" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-pressed="true" data-event-tab="all" class="event-tab-btn is-active rounded-lg bg-crimson px-3.5 py-1.5 text-xs font-extrabold text-white transition">الكل</button>
+            <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-event-tab="game" class="event-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-gray-300 transition hover:text-white">أحداث اللعبة</button>
+            <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-event-tab="alliance" class="event-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-gray-300 transition hover:text-white">أحداث التحالف</button>
+          </div>
+
+          <button id="openAddEventBtn" type="button" class="hidden items-center gap-1.5 rounded-xl border border-gold/50 bg-gold/15 px-4 py-2 text-xs font-extrabold text-goldSoft transition hover:bg-gold/25">
+            <span>+</span>
+            <span id="addEventBtnLabel">إضافة حدث</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="eventsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Player Roster Section -->
+    <section id="roster" class="space-y-5">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 id="rosterTitle" class="text-2xl font-black text-white">سجل اللاعبين وقوة الفيلق</h2>
+          <p id="rosterSubtitle" class="mt-1 text-sm text-gray-400">يمكن لأي لاعب إضافة فيلقه عبر زر «إضافة فيلق» وتُحفظ السجلات تلقائياً.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="rosterAddSquadBtn" type="button" class="crimson-glow inline-flex items-center gap-1.5 rounded-xl bg-crimson px-4 py-2 text-xs font-extrabold text-white transition hover:bg-crimsonDeep">
+            <span>+</span>
+            <span id="rosterAddSquadLabel">إضافة فيلق</span>
+          </button>
+          <input id="rosterSearch" type="search" class="w-full rounded-xl border border-white/15 bg-surface px-3.5 py-2 text-xs font-semibold text-white outline-none transition focus:border-gold sm:w-52" />
+          <select id="rankFilter" class="rounded-xl border border-white/15 bg-surface px-3 py-2 text-xs font-bold text-white outline-none focus:border-gold">
+            <option value="ALL">R4 / R3 / R2 / R1</option>
+            <option value="R4">R4</option>
+            <option value="R3">R3</option>
+            <option value="R2">R2</option>
+            <option value="R1">R1</option>
+          </select>
+          <select id="rosterSort" class="rounded-xl border border-white/15 bg-surface px-3 py-2 text-xs font-bold text-white outline-none focus:border-gold">
+            <option id="sortPower" value="power">الأقوى (قوة الفيلق)</option>
+            <option id="sortTotal" value="total">الأقوى (القوة الإجمالية)</option>
+            <option id="sortBase" value="base">أعلى قاعدة</option>
+            <option id="sortName" value="name">أبجدياً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="glass-card overflow-hidden rounded-3xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <thead class="border-b border-white/10 bg-obsidian/75 text-xs font-extrabold text-goldSoft">
+              <tr>
+                <th id="thPlayer" class="px-4 py-3.5 text-start">اللاعب</th>
+                <th id="thRank" class="px-4 py-3.5 text-start">الرتبة</th>
+                <th id="thBase" class="px-4 py-3.5 text-start">القاعدة</th>
+                <th id="thType" class="px-4 py-3.5 text-start">نوع الفيلق</th>
+                <th id="thMainPower" class="px-4 py-3.5 text-start">قوة الفيلق (M)</th>
+                <th id="thTotalPower" class="px-4 py-3.5 text-start">القوة الإجمالية (M)</th>
+                <th id="thProof" class="px-4 py-3.5 text-start">لقطة شاشة</th>
+                <th id="thActions" class="px-4 py-3.5 text-end">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Compliant Footer -->
+  <footer class="mt-14 border-t border-white/10 bg-obsidian/90 py-6 text-center">
+    <p id="footerCopyright" class="text-xs font-bold tracking-wide text-gray-400">جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- Unified Player Squad Modal (Accessible to ALL players for adding; Admin for editing) -->
+  <div id="squadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="squadModalTitle">
+    <div class="glass-card gold-frame max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6">
+      <div class="mb-5 flex items-center justify-between">
+        <div>
+          <h3 id="squadModalTitle" class="text-xl font-black text-white">تسجيل بيانات الفيلق</h3>
+          <p id="squadModalSubtitle" class="mt-0.5 text-xs text-gray-400">تُحفظ البيانات تلقائياً وبشكل دائم في السجل.</p>
+        </div>
+        <button id="closeSquadModal" type="button" class="rounded-lg px-2.5 py-1 text-sm font-bold text-gray-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+
+      <form id="squadForm" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <input id="sqEditId" type="hidden" />
+        <div class="sm:col-span-2">
+          <label id="lblSqName" for="sqName" class="mb-1.5 block text-xs font-bold text-gray-300">اسم اللاعب *</label>
+          <input id="sqName" type="text" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label id="lblSqMainPower" for="sqMainPower" class="mb-1.5 block text-xs font-bold text-gray-300">قوة الفيلق الأساسي (M) *</label>
+          <input id="sqMainPower" type="number" min="0" step="0.01" required class="tabular-nums w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label id="lblSqTotalPower" for="sqTotalPower" class="mb-1.5 block text-xs font-bold text-gray-300">القوة الإجمالية (M) *</label>
+          <input id="sqTotalPower" type="number" min="0" step="0.01" required class="tabular-nums w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label id="lblSqType" for="sqType" class="mb-1.5 block text-xs font-bold text-gray-300">نوع الفيلق *</label>
+          <select id="sqType" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold">
+            <option value="tank">دبابات</option>
+            <option value="air">طائرات</option>
+            <option value="missile">صواريخ</option>
+          </select>
+        </div>
+        <div>
+          <label id="lblSqRank" for="sqRank" class="mb-1.5 block text-xs font-bold text-gray-300">الرتبة *</label>
+          <select id="sqRank" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold">
+            <option value="R4">R4</option>
+            <option value="R3">R3</option>
+            <option value="R2" selected>R2</option>
+            <option value="R1">R1</option>
+          </select>
+        </div>
+        <div>
+          <label id="lblSqBase" for="sqBase" class="mb-1.5 block text-xs font-bold text-gray-300">مستوى القاعدة (1–35) *</label>
+          <input id="sqBase" type="number" min="1" max="35" value="30" required class="tabular-nums w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label id="lblSqShot" for="sqShot" class="mb-1.5 block text-xs font-bold text-gray-300">لقطة شاشة (اختيارية)</label>
+          <input id="sqShot" type="file" accept="image/*" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-xs text-gray-300 file:me-3 file:rounded-lg file:border-0 file:bg-gold/20 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-goldSoft" />
+        </div>
+        <div id="sqShotPreviewWrap" class="hidden sm:col-span-2">
+          <img id="sqShotPreview" src="" alt="Preview" class="max-h-40 rounded-xl border border-white/15 object-contain" />
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 sm:col-span-2">
+          <button id="cancelSquadBtn" type="button" class="rounded-xl border border-white/15 bg-surface2 px-5 py-2.5 text-xs font-bold text-gray-200 hover:border-gold/40">إلغاء</button>
+          <button id="saveSquadBtn" type="submit" class="crimson-glow rounded-xl bg-crimson px-6 py-2.5 text-xs font-extrabold text-white transition hover:bg-crimsonDeep">حفظ الفيلق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (Password NEVER shown in UI) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="glass-card gold-frame w-full max-w-md rounded-3xl p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="adminModalTitle" class="text-lg font-black text-white">تسجيل دخول الإدارة</h3>
+        <button id="closeAdminModal" type="button" class="rounded-lg px-2.5 py-1 text-sm font-bold text-gray-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label id="adminPassLabel" for="adminPassword" class="mb-1.5 block text-xs font-bold text-gray-300">كلمة مرور الإدارة</label>
+          <input id="adminPassword" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-gold" />
+          <p id="adminError" class="mt-1.5 hidden text-xs font-bold text-red-400">كلمة المرور غير صحيحة.</p>
+        </div>
+        <button id="adminSubmitBtn" type="submit" class="crimson-glow w-full rounded-xl bg-crimson py-3 text-sm font-extrabold text-white transition hover:bg-crimsonDeep">تفعيل وضع الإدارة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Add/Edit Modal (Admin only) -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="glass-card gold-frame w-full max-w-lg rounded-3xl p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="eventModalTitle" class="text-lg font-black text-white">إضافة حدث</h3>
+        <button id="closeEventModal" type="button" class="rounded-lg px-2.5 py-1 text-sm font-bold text-gray-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+      <form id="eventForm" class="space-y-3.5">
+        <input id="evId" type="hidden" />
+        <div>
+          <label id="lblEvTitle" for="evTitle" class="mb-1 block text-xs font-bold text-gray-300">عنوان الحدث *</label>
+          <input id="evTitle" type="text" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label id="lblEvType" for="evType" class="mb-1 block text-xs font-bold text-gray-300">النوع</label>
+            <select id="evType" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-xs font-bold text-white outline-none focus:border-gold">
+              <option value="alliance">أحداث التحالف</option>
+              <option value="game">أحداث اللعبة</option>
+            </select>
+          </div>
+          <div>
+            <label id="lblEvPriority" for="evPriority" class="mb-1 block text-xs font-bold text-gray-300">الأولوية</label>
+            <select id="evPriority" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-xs font-bold text-white outline-none focus:border-gold">
+              <option value="HIGH">HIGH</option>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="MEDIUM">MEDIUM</option>
+            </select>
+          </div>
+          <div>
+            <label id="lblEvTag" for="evTag" class="mb-1 block text-xs font-bold text-gray-300">وسم</label>
+            <input id="evTag" type="text" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-xs text-white outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div>
+          <label id="lblEvSchedule" for="evSchedule" class="mb-1 block text-xs font-bold text-gray-300">الموعد (UTC) *</label>
+          <input id="evSchedule" type="text" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label id="lblEvDesc" for="evDesc" class="mb-1 block text-xs font-bold text-gray-300">التفاصيل *</label>
+          <textarea id="evDesc" rows="3" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
+        </div>
+        <button id="saveEventBtn" type="submit" class="crimson-glow w-full rounded-xl bg-crimson py-3 text-sm font-extrabold text-white transition hover:bg-crimsonDeep">حفظ الحدث</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Screenshot Viewer Modal -->
+  <div id="shotModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="glass-card relative max-h-[90vh] max-w-3xl overflow-auto rounded-3xl p-4">
+      <button id="closeShotModal" type="button" class="mb-3 rounded-lg bg-crimson px-3.5 py-1.5 text-xs font-extrabold text-white">✕</button>
+      <img id="shotModalImg" src="" alt="Squad screenshot" class="max-h-[76vh] w-auto rounded-2xl object-contain" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_PASS = 'ABANOZ_PIXA_TR';
+      const KEYS = {
+        lang: 'pixa_lang_v5',
+        admin: 'pixa_admin_v5',
+        events: 'pixa_events_v5',
+        roster: 'pixa_roster_v1',
+        rosterBackup: 'pixa_roster_backup_v1',
+      };
+
+      const I18N = {
+        ar: {
+          dir: 'rtl',
+          leadership: 'قادة التحالف ABANOZ',
+          navEvents: 'الأحداث',
+          navRoster: 'سجل الفيلق',
+          addSquad: 'إضافة فيلق',
+          adminLogin: 'دخول الإدارة',
+          adminActive: 'الإدارة مفعلة',
+          adminStripTitle: 'وضع الإدارة مفعل',
+          exportJson: 'تصدير JSON',
+          importJson: 'استيراد JSON',
+          seedEvents: 'أحداث افتراضية',
+          clearEvents: 'مسح الأحداث',
+          clearRoster: 'تصفير السجل',
+          logout: 'خروج',
+          heroBadge: 'تحالف PIXA • انضباط وتفوق',
+          heroTitle: 'تحالف <span class="text-gold">PIXA</span> — غرفة قيادة الفيلق',
+          heroDesc: 'منصة تكتيكية تبدأ من الصفر لحساب قوة الفيلق الفعلية مع حفظ دائم للسجلات، ومتابعة أحداث اللعبة والتحالف، وحماية التعديل والحذف للإدارة فقط.',
+          heroCtaSecondary: 'استعراض الأحداث',
+          heroLeaderLabel: 'القيادة',
+          heroModeLabel: 'حالة الإدارة',
+          modeReadOnly: 'قراءة فقط',
+          modeAdmin: 'إدارة كاملة',
+          kpiTotalPower: 'إجمالي قوة الفيلق',
+          kpiAvgPower: 'متوسط قوة الفيلق',
+          kpiMembers: 'إجمالي اللاعبين',
+          kpiMaxBase: 'أعلى مستوى قاعدة',
+          kpiEvents: 'إجمالي الأحداث',
+          eventsTitle: 'أحداث اللعبة والتحالف',
+          eventsSubtitle: 'إدارة الأحداث متاحة حصراً للإداريين.',
+          tabAll: 'الكل',
+          tabGame: 'أحداث اللعبة',
+          tabAlliance: 'أحداث التحالف',
+          addEvent: 'إضافة حدث',
+          emptyEvents: 'لا توجد أحداث في هذا القسم حالياً.',
+          tagGame: 'حدث اللعبة',
+          tagAlliance: 'حدث التحالف',
+          rosterTitle: 'سجل اللاعبين وقوة الفيلق',
+          rosterSubtitle: 'يمكن لأي لاعب إضافة فيلقه عبر زر «إضافة فيلق» وتُحفظ السجلات تلقائياً.',
+          searchPlaceholder: 'بحث بالاسم أو الرتبة...',
+          sortPower: 'الأقوى (قوة الفيلق)',
+          sortTotal: 'الأقوى (القوة الإجمالية)',
+          sortBase: 'أعلى قاعدة',
+          sortName: 'أبجدياً',
+          thPlayer: 'اللاعب',
+          thRank: 'الرتبة',
+          thBase: 'القاعدة',
+          thType: 'نوع الفيلق',
+          thMainPower: 'قوة الفيلق (M)',
+          thTotalPower: 'القوة الإجمالية (M)',
+          thProof: 'لقطة شاشة',
+          thActions: 'إجراءات',
+          emptyRoster: 'السجل فارغ حالياً (0 لاعبين • الإجمالي 0.0M).',
+          squadModalTitle: 'تسجيل بيانات الفيلق',
+          squadModalEditTitle: 'تعديل بيانات الفيلق',
+          squadModalSubtitle: 'تُحفظ البيانات تلقائياً وبشكل دائم في السجل.',
+          lblSqName: 'اسم اللاعب *',
+          lblSqMainPower: 'قوة الفيلق الأساسي (M) *',
+          lblSqTotalPower: 'القوة الإجمالية (M) *',
+          lblSqType: 'نوع الفيلق *',
+          lblSqRank: 'الرتبة *',
+          lblSqBase: 'مستوى القاعدة (1–35) *',
+          lblSqShot: 'لقطة شاشة (اختيارية)',
+          cancelBtn: 'إلغاء',
+          saveSquadBtn: 'حفظ الفيلق',
+          typeLabels: { tank: 'دبابات', air: 'طائرات', missile: 'صواريخ' },
+          footerCopyright: 'جميع الحقوق محفوظة',
+          adminModalTitle: 'تسجيل دخول الإدارة',
+          adminPassLabel: 'كلمة مرور الإدارة',
+          adminError: 'كلمة المرور غير صحيحة.',
+          adminSubmitBtn: 'تفعيل وضع الإدارة',
+          evModalAdd: 'إضافة حدث',
+          evModalEdit: 'تعديل حدث',
+          lblEvTitle: 'عنوان الحدث *',
+          lblEvType: 'النوع',
+          lblEvPriority: 'الأولوية',
+          lblEvTag: 'وسم',
+          lblEvSchedule: 'الموعد (UTC) *',
+          lblEvDesc: 'التفاصيل *',
+          saveEventBtn: 'حفظ الحدث',
+          edit: 'تعديل',
+          delete: 'حذف',
+          view: 'عرض',
+          toastNeedAdmin: 'هذا الإجراء متاح للإدارة فقط.',
+          toastAdminOn: 'تم تفعيل وضع الإدارة.',
+          toastAdminOff: 'تم تسجيل الخروج.',
+          toastSquadSaved: 'تم حفظ الفيلق بنجاح وتثبيته في السجل.',
+          toastEventSaved: 'تم حفظ الحدث.',
+          toastDeleted: 'تم الحذف.',
+          toastCleared: 'تم التصفير.',
+          toastSeeded: 'تمت إضافة أحداث التحالف الافتراضية.',
+          toastExported: 'تم تصدير النسخة الاحتياطية JSON.',
+          toastImported: 'تم استيراد JSON بنجاح.',
+          toastInvalidJson: 'ملف JSON غير صالح.',
+          eventInstructionsLabel: 'تعليمات تكتيكية',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'حدث حصار الزومبي',
+              tag: 'SIEGE',
+              schedule: 'نشط • تنبيه التحالف',
+              desc: 'عند تفعيل حصار الزومبي يمنع الحشد او المشاركة في الحشود ويرجى اعادة القوات من المناجم الى القاعدة وتفعيل الجنود على السور',
+            },
+            'seed-marshal-event': {
+              title: 'حدث المارشال',
+              tag: 'MARSHAL',
+              schedule: 'تحضير • قبل البدء',
+              desc: 'يجب الأستطلاع قبل بدأ الحدث ليزداة الضرر وتوقف عن المشاركة في الحشود عند جمع الجوائز',
+            },
+            'seed-alliance-train': {
+              title: 'حدث قطار التحالف',
+              tag: 'TRAIN',
+              schedule: 'الجدول • نقاط VS والتبرع',
+              desc: 'يتم اختيار قائد القطار بنائة على نقاط vs وتبرع وعند ركوب القطار يرجى دفع جميع تذاكر الركوب واختيار المقعد المناسب',
+            },
+          },
+        },
+        tr: {
+          dir: 'ltr',
+          leadership: 'İttifak Liderleri ABANOZ',
+          navEvents: 'Etkinlikler',
+          navRoster: 'Kadro',
+          addSquad: 'Birlik Ekle',
+          adminLogin: 'Yönetici Girişi',
+          adminActive: 'Yönetici Aktif',
+          adminStripTitle: 'Yönetici modu aktif',
+          exportJson: 'JSON Dışa Aktar',
+          importJson: 'JSON İçe Aktar',
+          seedEvents: 'Varsayılan Etkinlikler',
+          clearEvents: 'Etkinlikleri Temizle',
+          clearRoster: 'Kadroyu Sıfırla',
+          logout: 'Çıkış',
+          heroBadge: 'PIXA İttifakı • Disiplin ve Güç',
+          heroTitle: '<span class="text-gold">PIXA</span> İttifakı — Komuta Merkezi',
+          heroDesc: 'Sıfırdan başlayan deterministik birlik gücü, kalıcı kayıt, oyun ve ittifak etkinlikleri, yönetici koruması.',
+          heroCtaSecondary: 'Etkinlikleri Gör',
+          heroLeaderLabel: 'Liderlik',
+          heroModeLabel: 'Yetki',
+          modeReadOnly: 'Salt Okunur',
+          modeAdmin: 'Yönetici',
+          kpiTotalPower: 'Toplam Birlik Gücü',
+          kpiAvgPower: 'Ortalama Güç',
+          kpiMembers: 'Toplam Oyuncu',
+          kpiMaxBase: 'Maks. Üs Seviyesi',
+          kpiEvents: 'Toplam Etkinlik',
+          eventsTitle: 'Oyun ve İttifak Etkinlikleri',
+          eventsSubtitle: 'Etkinlik yönetimi yalnızca yetkili yöneticilere açıktır.',
+          tabAll: 'Tümü',
+          tabGame: 'Oyun Etkinlikleri',
+          tabAlliance: 'İttifak Etkinlikleri',
+          addEvent: 'Etkinlik Ekle',
+          emptyEvents: 'Bu kategoride etkinlik bulunmuyor.',
+          tagGame: 'Oyun Etkinliği',
+          tagAlliance: 'İttifak Etkinliği',
+          rosterTitle: 'Oyuncu ve Birlik Kadrosu',
+          rosterSubtitle: 'Tüm oyuncular "Birlik Ekle" butonuyla kayıt olabilir; veriler kalıcı olarak saklanır.',
+          searchPlaceholder: 'İsim veya rütbe ara...',
+          sortPower: 'En Yüksek Birlik Gücü',
+          sortTotal: 'En Yüksek Toplam Güç',
+          sortBase: 'En Yüksek Üs',
+          sortName: 'Alfabetik',
+          thPlayer: 'Oyuncu',
+          thRank: 'Rütbe',
+          thBase: 'Üs',
+          thType: 'Birlik Türü',
+          thMainPower: 'Birlik Gücü (M)',
+          thTotalPower: 'Toplam Güç (M)',
+          thProof: 'Ekran Görüntüsü',
+          thActions: 'İşlemler',
+          emptyRoster: 'Kadro boş (0 üye • Toplam 0.0M).',
+          squadModalTitle: 'Birlik Bilgilerini Kaydet',
+          squadModalEditTitle: 'Birlik Bilgilerini Düzenle',
+          squadModalSubtitle: 'Veriler otomatik ve kalıcı olarak kaydedilir.',
+          lblSqName: 'Oyuncu Adı *',
+          lblSqMainPower: 'Ana Birlik Gücü (M) *',
+          lblSqTotalPower: 'Toplam Güç (M) *',
+          lblSqType: 'Birlik Türü *',
+          lblSqRank: 'Rütbe *',
+          lblSqBase: 'Üs Seviyesi (1–35) *',
+          lblSqShot: 'Ekran Görüntüsü (Opsiyonel)',
+          cancelBtn: 'İptal',
+          saveSquadBtn: 'Birliği Kaydet',
+          typeLabels: { tank: 'Tank', air: 'Hava', missile: 'Füze' },
+          footerCopyright: 'Tüm hakları saklıdır',
+          adminModalTitle: 'Yönetici Girişi',
+          adminPassLabel: 'Yönetici Şifresi',
+          adminError: 'Şifre hatalı.',
+          adminSubmitBtn: 'Yönetici Modunu Aç',
+          evModalAdd: 'Etkinlik Ekle',
+          evModalEdit: 'Etkinlik Düzenle',
+          lblEvTitle: 'Başlık *',
+          lblEvType: 'Tür',
+          lblEvPriority: 'Öncelik',
+          lblEvTag: 'Etiket',
+          lblEvSchedule: 'Zaman (UTC) *',
+          lblEvDesc: 'Detaylar *',
+          saveEventBtn: 'Etkinliği Kaydet',
+          edit: 'Düzenle',
+          delete: 'Sil',
+          view: 'Gör',
+          toastNeedAdmin: 'Bu işlem yalnızca yöneticilere açıktır.',
+          toastAdminOn: 'Yönetici modu açıldı.',
+          toastAdminOff: 'Çıkış yapıldı.',
+          toastSquadSaved: 'Birlik kalıcı olarak kaydedildi.',
+          toastEventSaved: 'Etkinlik kaydedildi.',
+          toastDeleted: 'Silindi.',
+          toastCleared: 'Sıfırlandı.',
+          toastSeeded: 'Varsayılan ittifak etkinlikleri eklendi.',
+          toastExported: 'JSON yedeği dışa aktarıldı.',
+          toastImported: 'JSON içe aktarıldı.',
+          toastInvalidJson: 'Geçersiz JSON dosyası.',
+          eventInstructionsLabel: 'Taktiksel Talimatlar',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'Zombi Kuşatması Etkinliği',
+              tag: 'KUŞATMA',
+              schedule: 'Aktif • İttifak Uyarısı',
+              desc: 'Zombi kuşatması aktifken ralli başlatmak veya katılmak yasaktır; madenlerdeki birlikleri üsse çekin ve surdaki askerleri aktif edin.',
+            },
+            'seed-marshal-event': {
+              title: 'Mareşal Etkinliği',
+              tag: 'MAREŞAL',
+              schedule: 'Hazırlık • Başlamadan Önce',
+              desc: 'Hasarı artırmak için etkinlik başlamadan önce keşif yapın ve ödülleri topladıktan sonra rallilere katılmayı bırakın.',
+            },
+            'seed-alliance-train': {
+              title: 'İttifak Treni Etkinliği',
+              tag: 'TREN',
+              schedule: 'Program • VS ve Bağış',
+              desc: 'Tren şefi VS puanı ve bağışa göre seçilir; trene binerken tüm biletleri ödeyin ve uygun koltuğu seçin.',
+            },
+          },
+        },
+        en: {
+          dir: 'ltr',
+          leadership: 'Alliance Leaders ABANOZ',
+          navEvents: 'Events',
+          navRoster: 'Roster',
+          addSquad: 'Add Squad',
+          adminLogin: 'Admin Login',
+          adminActive: 'Admin Active',
+          adminStripTitle: 'Admin mode active',
+          exportJson: 'Export JSON',
+          importJson: 'Import JSON',
+          seedEvents: 'Default Events',
+          clearEvents: 'Clear Events',
+          clearRoster: 'Reset Roster',
+          logout: 'Logout',
+          heroBadge: 'PIXA Alliance • Discipline & Strength',
+          heroTitle: '<span class="text-gold">PIXA</span> Alliance — Command Hub',
+          heroDesc: 'Zero-start deterministic squad power tracking with persistent storage, game and alliance events, and admin-protected edits.',
+          heroCtaSecondary: 'View Events',
+          heroLeaderLabel: 'Leadership',
+          heroModeLabel: 'Access',
+          modeReadOnly: 'Read Only',
+          modeAdmin: 'Admin',
+          kpiTotalPower: 'Total Squad Power',
+          kpiAvgPower: 'Average Power',
+          kpiMembers: 'Total Players',
+          kpiMaxBase: 'Max Base Level',
+          kpiEvents: 'Total Events',
+          eventsTitle: 'Game & Alliance Events',
+          eventsSubtitle: 'Event management is restricted to authorized admins.',
+          tabAll: 'All',
+          tabGame: 'Game Events',
+          tabAlliance: 'Alliance Events',
+          addEvent: 'Add Event',
+          emptyEvents: 'No events in this category.',
+          tagGame: 'Game Event',
+          tagAlliance: 'Alliance Event',
+          rosterTitle: 'Player & Squad Roster',
+          rosterSubtitle: 'Any player can submit their squad using "Add Squad"; records are saved persistently.',
+          searchPlaceholder: 'Search name or rank...',
+          sortPower: 'Highest Squad Power',
+          sortTotal: 'Highest Total Power',
+          sortBase: 'Highest Base',
+          sortName: 'Alphabetical',
+          thPlayer: 'Player',
+          thRank: 'Rank',
+          thBase: 'Base',
+          thType: 'Squad Type',
+          thMainPower: 'Main Squad (M)',
+          thTotalPower: 'Total Power (M)',
+          thProof: 'Screenshot',
+          thActions: 'Actions',
+          emptyRoster: 'Roster is empty (0 members • Total 0.0M).',
+          squadModalTitle: 'Register Squad Info',
+          squadModalEditTitle: 'Edit Squad Info',
+          squadModalSubtitle: 'Data is saved automatically and persistently.',
+          lblSqName: 'Player Name *',
+          lblSqMainPower: 'Main Squad Power (M) *',
+          lblSqTotalPower: 'Total Power (M) *',
+          lblSqType: 'Squad Type *',
+          lblSqRank: 'Rank *',
+          lblSqBase: 'Base Level (1–35) *',
+          lblSqShot: 'Screenshot (Optional)',
+          cancelBtn: 'Cancel',
+          saveSquadBtn: 'Save Squad',
+          typeLabels: { tank: 'Tank', air: 'Air', missile: 'Missile' },
+          footerCopyright: 'All rights reserved',
+          adminModalTitle: 'Admin Login',
+          adminPassLabel: 'Admin Password',
+          adminError: 'Invalid password.',
+          adminSubmitBtn: 'Unlock Admin Mode',
+          evModalAdd: 'Add Event',
+          evModalEdit: 'Edit Event',
+          lblEvTitle: 'Event Title *',
+          lblEvType: 'Type',
+          lblEvPriority: 'Priority',
+          lblEvTag: 'Tag',
+          lblEvSchedule: 'Schedule (UTC) *',
+          lblEvDesc: 'Details *',
+          saveEventBtn: 'Save Event',
+          edit: 'Edit',
+          delete: 'Delete',
+          view: 'View',
+          toastNeedAdmin: 'Admin access required.',
+          toastAdminOn: 'Admin mode enabled.',
+          toastAdminOff: 'Signed out.',
+          toastSquadSaved: 'Squad saved permanently.',
+          toastEventSaved: 'Event saved.',
+          toastDeleted: 'Deleted.',
+          toastCleared: 'Reset complete.',
+          toastSeeded: 'Default alliance events restored.',
+          toastExported: 'JSON backup exported.',
+          toastImported: 'JSON imported.',
+          toastInvalidJson: 'Invalid JSON file.',
+          eventInstructionsLabel: 'Tactical Instructions',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'Zombie Siege Event',
+              tag: 'SIEGE',
+              schedule: 'Active • Alliance Alert',
+              desc: 'When Zombie Siege is active, rallies and joining rallies are forbidden; recall troops from mines to base and activate wall defenders.',
+            },
+            'seed-marshal-event': {
+              title: 'Marshal Event',
+              tag: 'MARSHAL',
+              schedule: 'Prep • Before Start',
+              desc: 'Scout before the event starts to increase damage, and stop joining rallies once you collect your rewards.',
+            },
+            'seed-alliance-train': {
+              title: 'Alliance Train Event',
+              tag: 'TRAIN',
+              schedule: 'Schedule • VS & Donations',
+              desc: 'The train conductor is chosen based on VS points and donations; when boarding, pay all tickets and choose the right seat.',
+            },
+          },
+        },
+        ru: {
+          dir: 'ltr',
+          leadership: 'Лидеры альянса ABANOZ',
+          navEvents: 'События',
+          navRoster: 'Состав',
+          addSquad: 'Добавить отряд',
+          adminLogin: 'Вход админа',
+          adminActive: 'Админ активен',
+          adminStripTitle: 'Режим администратора активен',
+          exportJson: 'Экспорт JSON',
+          importJson: 'Импорт JSON',
+          seedEvents: 'События по умолч.',
+          clearEvents: 'Очистить события',
+          clearRoster: 'Сбросить состав',
+          logout: 'Выход',
+          heroBadge: 'Альянс PIXA • Дисциплина и мощь',
+          heroTitle: 'Альянс <span class="text-gold">PIXA</span> — Штаб управления',
+          heroDesc: 'Расчёт силы отряда с нуля, постоянное сохранение записей, события и защита прав администратора.',
+          heroCtaSecondary: 'События',
+          heroLeaderLabel: 'Руководство',
+          heroModeLabel: 'Доступ',
+          modeReadOnly: 'Чтение',
+          modeAdmin: 'Админ',
+          kpiTotalPower: 'Общая сила отрядов',
+          kpiAvgPower: 'Средняя сила',
+          kpiMembers: 'Всего игроков',
+          kpiMaxBase: 'Макс. база',
+          kpiEvents: 'События',
+          eventsTitle: 'События игры и альянса',
+          eventsSubtitle: 'Управление событиями доступно только администраторам.',
+          tabAll: 'Все',
+          tabGame: 'Игровые',
+          tabAlliance: 'Альянса',
+          addEvent: 'Добавить событие',
+          emptyEvents: 'Событий нет.',
+          tagGame: 'Игровое',
+          tagAlliance: 'Альянса',
+          rosterTitle: 'Состав и сила отряда',
+          rosterSubtitle: 'Любой игрок может добавить отряд через кнопку «Добавить отряд».',
+          searchPlaceholder: 'Поиск по имени или рангу...',
+          sortPower: 'Макс. сила отряда',
+          sortTotal: 'Макс. общая сила',
+          sortBase: 'Макс. база',
+          sortName: 'По алфавиту',
+          thPlayer: 'Игрок',
+          thRank: 'Ранг',
+          thBase: 'База',
+          thType: 'Тип отряда',
+          thMainPower: 'Отряд (M)',
+          thTotalPower: 'Общая (M)',
+          thProof: 'Скриншот',
+          thActions: 'Действия',
+          emptyRoster: 'Список пуст (0 • Итого 0.0M).',
+          squadModalTitle: 'Регистрация отряда',
+          squadModalEditTitle: 'Редактировать отряд',
+          squadModalSubtitle: 'Данные сохраняются автоматически и навсегда.',
+          lblSqName: 'Никнейм *',
+          lblSqMainPower: 'Сила основного отряда (M) *',
+          lblSqTotalPower: 'Общая сила (M) *',
+          lblSqType: 'Тип отряда *',
+          lblSqRank: 'Ранг *',
+          lblSqBase: 'Уровень базы (1–35) *',
+          lblSqShot: 'Скриншот (необязательно)',
+          cancelBtn: 'Отмена',
+          saveSquadBtn: 'Сохранить отряд',
+          typeLabels: { tank: 'Танки', air: 'Авиация', missile: 'Ракеты' },
+          footerCopyright: 'Все права защищены',
+          adminModalTitle: 'Вход администратора',
+          adminPassLabel: 'Пароль администратора',
+          adminError: 'Неверный пароль.',
+          adminSubmitBtn: 'Войти',
+          evModalAdd: 'Новое событие',
+          evModalEdit: 'Редактировать событие',
+          lblEvTitle: 'Название *',
+          lblEvType: 'Тип',
+          lblEvPriority: 'Приоритет',
+          lblEvTag: 'Тег',
+          lblEvSchedule: 'Время (UTC) *',
+          lblEvDesc: 'Описание *',
+          saveEventBtn: 'Сохранить',
+          edit: 'Изм.',
+          delete: 'Уд.',
+          view: 'Открыть',
+          toastNeedAdmin: 'Требуются права администратора.',
+          toastAdminOn: 'Режим администратора включён.',
+          toastAdminOff: 'Выход выполнен.',
+          toastSquadSaved: 'Отряд сохранён.',
+          toastEventSaved: 'Событие сохранено.',
+          toastDeleted: 'Удалено.',
+          toastCleared: 'Сброшено.',
+          toastSeeded: 'События альянса восстановлены.',
+          toastExported: 'Резервная копия JSON экспортирована.',
+          toastImported: 'JSON импортирован.',
+          toastInvalidJson: 'Неверный JSON.',
+          eventInstructionsLabel: 'Тактические указания',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'Событие «Осада зомби»',
+              tag: 'ОСАДА',
+              schedule: 'Активно • Тревога альянса',
+              desc: 'Во время осады зомби запрещены сборы и участие в них; верните войска из шахт на базу и активируйте защиту стены.',
+            },
+            'seed-marshal-event': {
+              title: 'Событие «Маршал»',
+              tag: 'МАРШАЛ',
+              schedule: 'Подготовка • До старта',
+              desc: 'Проведите разведку до начала события для повышения урона и прекратите участие в сборах после получения наград.',
+            },
+            'seed-alliance-train': {
+              title: 'Поезд альянса',
+              tag: 'ПОЕЗД',
+              schedule: 'Расписание • VS и взносы',
+              desc: 'Машинист выбирается по очкам VS и пожертвованиям; при посадке оплатите все билеты и выберите подходящее место.',
+            },
+          },
+        },
+        ja: {
+          dir: 'ltr',
+          leadership: '同盟リーダー ABANOZ',
+          navEvents: 'イベント',
+          navRoster: '名簿',
+          addSquad: '部隊追加',
+          adminLogin: '管理者ログイン',
+          adminActive: '管理者有効',
+          adminStripTitle: '管理者モード有効',
+          exportJson: 'JSON出力',
+          importJson: 'JSON取込',
+          seedEvents: '既定イベント',
+          clearEvents: 'イベント消去',
+          clearRoster: '名簿リセット',
+          logout: 'ログアウト',
+          heroBadge: 'PIXA同盟 • 規律と戦力',
+          heroTitle: '<span class="text-gold">PIXA</span>同盟 — 指揮ハブ',
+          heroDesc: '0からの部隊戦力計算、データの自動永続保存、イベント管理と管理者保護。',
+          heroCtaSecondary: 'イベント一覧',
+          heroLeaderLabel: '指揮',
+          heroModeLabel: '権限',
+          modeReadOnly: '閲覧のみ',
+          modeAdmin: '管理者',
+          kpiTotalPower: '総部隊戦力',
+          kpiAvgPower: '平均戦力',
+          kpiMembers: '総メンバー',
+          kpiMaxBase: '最大基地Lv',
+          kpiEvents: 'イベント数',
+          eventsTitle: 'ゲーム＆同盟イベント',
+          eventsSubtitle: 'イベント管理は管理者のみ利用可能です。',
+          tabAll: 'すべて',
+          tabGame: 'ゲームイベント',
+          tabAlliance: '同盟イベント',
+          addEvent: 'イベント追加',
+          emptyEvents: 'このカテゴリにイベントはありません。',
+          tagGame: 'ゲーム',
+          tagAlliance: '同盟',
+          rosterTitle: '隊員＆部隊名簿',
+          rosterSubtitle: '誰でも「部隊追加」から登録でき、記録は永続的に保存されます。',
+          searchPlaceholder: '名前やランクで検索...',
+          sortPower: '主力戦力順',
+          sortTotal: '総戦力順',
+          sortBase: '基地Lv順',
+          sortName: '名前順',
+          thPlayer: '隊員',
+          thRank: 'ランク',
+          thBase: '基地',
+          thType: '兵種',
+          thMainPower: '主力 (M)',
+          thTotalPower: '総戦力 (M)',
+          thProof: 'スクショ',
+          thActions: '操作',
+          emptyRoster: '名簿は空です（0名 • 合計 0.0M）。',
+          squadModalTitle: '部隊情報の登録',
+          squadModalEditTitle: '部隊情報の編集',
+          squadModalSubtitle: 'データは自動的に永続保存されます。',
+          lblSqName: '隊員名 *',
+          lblSqMainPower: '主力部隊戦力 (M) *',
+          lblSqTotalPower: '総戦力 (M) *',
+          lblSqType: '兵種 *',
+          lblSqRank: 'ランク *',
+          lblSqBase: '基地レベル (1–35) *',
+          lblSqShot: 'スクショ（任意）',
+          cancelBtn: 'キャンセル',
+          saveSquadBtn: '部隊を保存',
+          typeLabels: { tank: '戦車', air: '航空機', missile: 'ミサイル' },
+          footerCopyright: 'All rights reserved',
+          adminModalTitle: '管理者ログイン',
+          adminPassLabel: '管理者パスワード',
+          adminError: 'パスワードが正しくありません。',
+          adminSubmitBtn: 'ログイン',
+          evModalAdd: 'イベント追加',
+          evModalEdit: 'イベント編集',
+          lblEvTitle: 'タイトル *',
+          lblEvType: '種別',
+          lblEvPriority: '優先度',
+          lblEvTag: 'タグ',
+          lblEvSchedule: '日時 (UTC) *',
+          lblEvDesc: '詳細 *',
+          saveEventBtn: 'イベント保存',
+          edit: '編集',
+          delete: '削除',
+          view: '表示',
+          toastNeedAdmin: '管理者権限が必要です。',
+          toastAdminOn: '管理者モードを有効にしました。',
+          toastAdminOff: 'ログアウトしました。',
+          toastSquadSaved: '部隊情報を保存しました。',
+          toastEventSaved: 'イベントを保存しました。',
+          toastDeleted: '削除しました。',
+          toastCleared: 'リセットしました。',
+          toastSeeded: '既定の同盟イベントを復元しました。',
+          toastExported: 'JSONを出力しました。',
+          toastImported: 'JSONを読み込みました。',
+          toastInvalidJson: '無効なJSONです。',
+          eventInstructionsLabel: '戦術指示',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'ゾンビ包囲イベント',
+              tag: '包囲',
+              schedule: '開催中 • 同盟警報',
+              desc: 'ゾンビ包囲中は集結の発動・参加を禁止します。資源地の部隊を基地へ戻し、城壁の防衛を有効化してください。',
+            },
+            'seed-marshal-event': {
+              title: 'マーシャルイベント',
+              tag: 'マーシャル',
+              schedule: '準備 • 開始前',
+              desc: 'ダメージ増加のため開始前に偵察を行い、報酬を受け取ったら集結への参加を停止してください。',
+            },
+            'seed-alliance-train': {
+              title: '同盟列車イベント',
+              tag: '列車',
+              schedule: '予定 • VS＆寄付',
+              desc: '車掌はVSポイントと寄付で選出されます。乗車時は全チケットを支払い、適切な座席を選択してください。',
+            },
+          },
+        },
+        ko: {
+          dir: 'ltr',
+          leadership: '연맹 리더 ABANOZ',
+          navEvents: '이벤트',
+          navRoster: '명단',
+          addSquad: '부대 추가',
+          adminLogin: '관리자 로그인',
+          adminActive: '관리자 활성',
+          adminStripTitle: '관리자 모드 활성',
+          exportJson: 'JSON 내보내기',
+          importJson: 'JSON 가져오기',
+          seedEvents: '기본 이벤트',
+          clearEvents: '이벤트 삭제',
+          clearRoster: '명단 초기화',
+          logout: '로그아웃',
+          heroBadge: 'PIXA 연맹 • 규율과 전력',
+          heroTitle: '<span class="text-gold">PIXA</span> 연맹 — 지휘 센터',
+          heroDesc: '0부터 시작하는 부대 전력 계산, 영구 저장, 게임 및 연맹 이벤트, 관리자 보호.',
+          heroCtaSecondary: '이벤트 보기',
+          heroLeaderLabel: '리더십',
+          heroModeLabel: '권한',
+          modeReadOnly: '읽기 전용',
+          modeAdmin: '관리자',
+          kpiTotalPower: '총 부대 전력',
+          kpiAvgPower: '평균 전력',
+          kpiMembers: '총 인원',
+          kpiMaxBase: '최대 기지 Lv',
+          kpiEvents: '이벤트 수',
+          eventsTitle: '게임 및 연맹 이벤트',
+          eventsSubtitle: '이벤트 관리는 관리자만 가능합니다.',
+          tabAll: '전체',
+          tabGame: '게임 이벤트',
+          tabAlliance: '연맹 이벤트',
+          addEvent: '이벤트 추가',
+          emptyEvents: '이 카테고리에 이벤트가 없습니다.',
+          tagGame: '게임',
+          tagAlliance: '연맹',
+          rosterTitle: '유저 및 부대 명단',
+          rosterSubtitle: '누구나 "부대 추가" 버튼으로 등록할 수 있으며 영구 저장됩니다.',
+          searchPlaceholder: '이름 또는 등급 검색...',
+          sortPower: '주력 전력순',
+          sortTotal: '총 전력순',
+          sortBase: '기지순',
+          sortName: '이름순',
+          thPlayer: '유저',
+          thRank: '등급',
+          thBase: '기지',
+          thType: '병종',
+          thMainPower: '주력 (M)',
+          thTotalPower: '총 전력 (M)',
+          thProof: '스크린샷',
+          thActions: '관리',
+          emptyRoster: '명단이 비어 있습니다 (0명 • 합계 0.0M).',
+          squadModalTitle: '부대 정보 등록',
+          squadModalEditTitle: '부대 정보 수정',
+          squadModalSubtitle: '데이터는 자동으로 영구 저장됩니다.',
+          lblSqName: '닉네임 *',
+          lblSqMainPower: '주력 부대 전력 (M) *',
+          lblSqTotalPower: '총 전력 (M) *',
+          lblSqType: '병종 *',
+          lblSqRank: '등급 *',
+          lblSqBase: '기지 레벨 (1–35) *',
+          lblSqShot: '스크린샷 (선택)',
+          cancelBtn: '취소',
+          saveSquadBtn: '부대 저장',
+          typeLabels: { tank: '탱크', air: '항공', missile: '미사일' },
+          footerCopyright: '모든 권리 보유',
+          adminModalTitle: '관리자 로그인',
+          adminPassLabel: '관리자 비밀번호',
+          adminError: '비밀번호가 올바르지 않습니다.',
+          adminSubmitBtn: '로그인',
+          evModalAdd: '이벤트 추가',
+          evModalEdit: '이벤트 수정',
+          lblEvTitle: '제목 *',
+          lblEvType: '유형',
+          lblEvPriority: '우선순위',
+          lblEvTag: '태그',
+          lblEvSchedule: '일정 (UTC) *',
+          lblEvDesc: '상세 *',
+          saveEventBtn: '이벤트 저장',
+          edit: '수정',
+          delete: '삭제',
+          view: '보기',
+          toastNeedAdmin: '관리자 권한이 필요합니다.',
+          toastAdminOn: '관리자 모드가 활성화되었습니다.',
+          toastAdminOff: '로그아웃되었습니다.',
+          toastSquadSaved: '부대가 영구 저장되었습니다.',
+          toastEventSaved: '이벤트가 저장되었습니다.',
+          toastDeleted: '삭제되었습니다.',
+          toastCleared: '초기화되었습니다.',
+          toastSeeded: '기본 연맹 이벤트가 복원되었습니다.',
+          toastExported: 'JSON을 내보냈습니다.',
+          toastImported: 'JSON을 가져왔습니다.',
+          toastInvalidJson: '잘못된 JSON입니다.',
+          eventInstructionsLabel: '전술 지침',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: '좀비 공성 이벤트',
+              tag: '공성',
+              schedule: '진행 중 • 연맹 경보',
+              desc: '좀비 공성 활성화 시 집결 생성 및 참여가 금지됩니다. 자원지의 병력을 기지로 복귀시키고 성벽 방어를 활성화하세요.',
+            },
+            'seed-marshal-event': {
+              title: '마샬 이벤트',
+              tag: '마샬',
+              schedule: '준비 • 시작 전',
+              desc: '피해량 증가를 위해 시작 전 정찰을 진행하고, 보상을 수령한 뒤에는 집결 참여를 중단하세요.',
+            },
+            'seed-alliance-train': {
+              title: '연맹 열차 이벤트',
+              tag: '열차',
+              schedule: '일정 • VS 및 기부',
+              desc: '기관사는 VS 점수와 기부로 선정됩니다. 탑승 시 모든 티켓을 결제하고 알맞은 좌석을 선택하세요.',
+            },
+          },
+        },
+        de: {
+          dir: 'ltr',
+          leadership: 'Allianzführer ABANOZ',
+          navEvents: 'Events',
+          navRoster: 'Kader',
+          addSquad: 'Trupp hinzufügen',
+          adminLogin: 'Admin-Login',
+          adminActive: 'Admin aktiv',
+          adminStripTitle: 'Admin-Modus aktiv',
+          exportJson: 'JSON exportieren',
+          importJson: 'JSON importieren',
+          seedEvents: 'Standard-Events',
+          clearEvents: 'Events löschen',
+          clearRoster: 'Kader leeren',
+          logout: 'Abmelden',
+          heroBadge: 'PIXA Allianz • Disziplin & Stärke',
+          heroTitle: '<span class="text-gold">PIXA</span> Allianz — Kommandozentrale',
+          heroDesc: 'Präzise Truppenstärke ab 0, dauerhafte Speicherung, Allianz-Events und Admin-Schutz.',
+          heroCtaSecondary: 'Events anzeigen',
+          heroLeaderLabel: 'Führung',
+          heroModeLabel: 'Zugriff',
+          modeReadOnly: 'Nur Lesen',
+          modeAdmin: 'Admin',
+          kpiTotalPower: 'Gesamtstärke',
+          kpiAvgPower: 'Durchschnitt',
+          kpiMembers: 'Mitglieder',
+          kpiMaxBase: 'Max. Basis',
+          kpiEvents: 'Events',
+          eventsTitle: 'Spiel- & Allianz-Events',
+          eventsSubtitle: 'Event-Verwaltung nur für Admins.',
+          tabAll: 'Alle',
+          tabGame: 'Spiel-Events',
+          tabAlliance: 'Allianz-Events',
+          addEvent: 'Event hinzufügen',
+          emptyEvents: 'Keine Events in dieser Kategorie.',
+          tagGame: 'Spiel-Event',
+          tagAlliance: 'Allianz-Event',
+          rosterTitle: 'Spieler- & Truppenkader',
+          rosterSubtitle: 'Jeder Spieler kann seinen Trupp hinzufügen; Einträge bleiben dauerhaft gespeichert.',
+          searchPlaceholder: 'Name oder Rang suchen...',
+          sortPower: 'Höchste Truppstärke',
+          sortTotal: 'Höchste Gesamtstärke',
+          sortBase: 'Höchste Basis',
+          sortName: 'Alphabetisch',
+          thPlayer: 'Spieler',
+          thRank: 'Rang',
+          thBase: 'Basis',
+          thType: 'Typ',
+          thMainPower: 'Trupp (M)',
+          thTotalPower: 'Gesamt (M)',
+          thProof: 'Screenshot',
+          thActions: 'Aktionen',
+          emptyRoster: 'Kader leer (0 Spieler • Gesamt 0.0M).',
+          squadModalTitle: 'Trupp registrieren',
+          squadModalEditTitle: 'Trupp bearbeiten',
+          squadModalSubtitle: 'Daten werden automatisch und dauerhaft gespeichert.',
+          lblSqName: 'Spielername *',
+          lblSqMainPower: 'Haupttruppenstärke (M) *',
+          lblSqTotalPower: 'Gesamtstärke (M) *',
+          lblSqType: 'Trupptyp *',
+          lblSqRank: 'Rang *',
+          lblSqBase: 'Basisstufe (1–35) *',
+          lblSqShot: 'Screenshot (optional)',
+          cancelBtn: 'Abbrechen',
+          saveSquadBtn: 'Trupp speichern',
+          typeLabels: { tank: 'Panzer', air: 'Luft', missile: 'Raketen' },
+          footerCopyright: 'Alle Rechte vorbehalten',
+          adminModalTitle: 'Admin-Login',
+          adminPassLabel: 'Admin-Passwort',
+          adminError: 'Ungültiges Passwort.',
+          adminSubmitBtn: 'Admin-Modus aktivieren',
+          evModalAdd: 'Event hinzufügen',
+          evModalEdit: 'Event bearbeiten',
+          lblEvTitle: 'Titel *',
+          lblEvType: 'Typ',
+          lblEvPriority: 'Priorität',
+          lblEvTag: 'Tag',
+          lblEvSchedule: 'Zeitplan (UTC) *',
+          lblEvDesc: 'Details *',
+          saveEventBtn: 'Event speichern',
+          edit: 'Bearb.',
+          delete: 'Löschen',
+          view: 'Ansehen',
+          toastNeedAdmin: 'Admin-Zugriff erforderlich.',
+          toastAdminOn: 'Admin-Modus aktiviert.',
+          toastAdminOff: 'Abgemeldet.',
+          toastSquadSaved: 'Trupp dauerhaft gespeichert.',
+          toastEventSaved: 'Event gespeichert.',
+          toastDeleted: 'Gelöscht.',
+          toastCleared: 'Zurückgesetzt.',
+          toastSeeded: 'Standard-Allianz-Events wiederhergestellt.',
+          toastExported: 'JSON-Backup exportiert.',
+          toastImported: 'JSON importiert.',
+          toastInvalidJson: 'Ungültige JSON-Datei.',
+          eventInstructionsLabel: 'Taktische Anweisungen',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'Zombie-Belagerung',
+              tag: 'BELAGERUNG',
+              schedule: 'Aktiv • Allianz-Alarm',
+              desc: 'Bei aktiver Zombie-Belagerung sind Sammelmärsche und Beitritte verboten; Truppen aus Minen zur Basis zurückrufen und an der Mauer aktivieren.',
+            },
+            'seed-marshal-event': {
+              title: 'Marschall-Event',
+              tag: 'MARSCHALL',
+              schedule: 'Vorbereitung • Vor Start',
+              desc: 'Vor Eventbeginn aufklären, um den Schaden zu erhöhen, und nach dem Einsammeln der Belohnungen nicht mehr an Sammelmärschen teilnehmen.',
+            },
+            'seed-alliance-train': {
+              title: 'Allianz-Zug',
+              tag: 'ZUG',
+              schedule: 'Zeitplan • VS & Spenden',
+              desc: 'Der Zugführer wird anhand von VS-Punkten und Spenden gewählt; beim Einsteigen alle Tickets bezahlen und den passenden Platz wählen.',
+            },
+          },
+        },
+        uk: {
+          dir: 'ltr',
+          leadership: 'Лідери альянсу ABANOZ',
+          navEvents: 'Події',
+          navRoster: 'Склад',
+          addSquad: 'Додати загін',
+          adminLogin: 'Вхід адміна',
+          adminActive: 'Адмін активний',
+          adminStripTitle: 'Режим адміністратора активний',
+          exportJson: 'Експорт JSON',
+          importJson: 'Імпорт JSON',
+          seedEvents: 'Приклади',
+          clearEvents: 'Очистити події',
+          clearRoster: 'Скинути склад',
+          logout: 'Вихід',
+          heroBadge: 'Альянс PIXA • Честь і дисципліна',
+          heroTitle: 'Альянс <span class="text-gold">PIXA</span> — Штаб керування',
+          heroDesc: 'Точний облік сили загону з нуля, постійне збереження даних, події та захист прав адміністратора.',
+          heroCtaSecondary: 'Події',
+          heroLeaderLabel: 'Керівництво',
+          heroModeLabel: 'Режим',
+          modeReadOnly: 'Читання',
+          modeAdmin: 'Адмін',
+          kpiTotalPower: 'Загальна сила загонів',
+          kpiAvgPower: 'Середня сила',
+          kpiMembers: 'Усього гравців',
+          kpiMaxBase: 'Макс. база',
+          kpiEvents: 'Події',
+          eventsTitle: 'Події гри та альянсу',
+          eventsSubtitle: 'Керування доступне лише адміністраторам.',
+          tabAll: 'Усі',
+          tabGame: 'Ігрові',
+          tabAlliance: 'Альянсу',
+          addEvent: 'Додати подію',
+          emptyEvents: 'Подій немає.',
+          tagGame: 'Ігрова',
+          tagAlliance: 'Альянсу',
+          rosterTitle: 'Склад та сила загону',
+          rosterSubtitle: 'Будь-який гравець може додати свій загін через «Додати загін».',
+          searchPlaceholder: 'Пошук...',
+          sortPower: 'Макс. сила загону',
+          sortTotal: 'Макс. загальна сила',
+          sortBase: 'Макс. база',
+          sortName: 'За алфавітом',
+          thPlayer: 'Гравець',
+          thRank: 'Ранг',
+          thBase: 'База',
+          thType: 'Тип загону',
+          thMainPower: 'Загін (M)',
+          thTotalPower: 'Загальна (M)',
+          thProof: 'Скриншот',
+          thActions: 'Дії',
+          emptyRoster: 'Список порожній (0 • Разом 0.0M).',
+          squadModalTitle: 'Реєстрація загону',
+          squadModalEditTitle: 'Редагувати загін',
+          squadModalSubtitle: 'Дані зберігаються автоматично та назавжди.',
+          lblSqName: 'Нікнейм *',
+          lblSqMainPower: 'Сила основного загону (M) *',
+          lblSqTotalPower: 'Загальна сила (M) *',
+          lblSqType: 'Тип загону *',
+          lblSqRank: 'Ранг *',
+          lblSqBase: 'Рівень бази (1–35) *',
+          lblSqShot: 'Скриншот (опціонально)',
+          cancelBtn: 'Скасувати',
+          saveSquadBtn: 'Зберегти загін',
+          typeLabels: { tank: 'Танки', air: 'Авіація', missile: 'Ракети' },
+          footerCopyright: 'Усі права захищено',
+          adminModalTitle: 'Вхід адміністратора',
+          adminPassLabel: 'Пароль адміністратора',
+          adminError: 'Невірний пароль.',
+          adminSubmitBtn: 'Увійти',
+          evModalAdd: 'Нова подія',
+          evModalEdit: 'Редагувати подію',
+          lblEvTitle: 'Назва *',
+          lblEvType: 'Тип',
+          lblEvPriority: 'Пріоритет',
+          lblEvTag: 'Тег',
+          lblEvSchedule: 'Час (UTC) *',
+          lblEvDesc: 'Опис *',
+          saveEventBtn: 'Зберегти',
+          edit: 'Ред.',
+          delete: 'Вид.',
+          view: 'Відкрити',
+          toastNeedAdmin: 'Потрібен вхід адміністратора.',
+          toastAdminOn: 'Режим адміністратора увімкнено.',
+          toastAdminOff: 'Вихід виконано.',
+          toastSquadSaved: 'Загін збережено назавжди.',
+          toastEventSaved: 'Подію збережено.',
+          toastDeleted: 'Видалено.',
+          toastCleared: 'Скинуто.',
+          toastSeeded: 'Події альянсу відновлено.',
+          toastExported: 'Резервну копію JSON експортовано.',
+          toastImported: 'JSON імпортовано.',
+          toastInvalidJson: 'Невірний JSON.',
+          eventInstructionsLabel: 'Тактичні вказівки',
+          eventSeedLabels: {
+            'seed-zombie-siege': {
+              title: 'Подія «Облога зомбі»',
+              tag: 'ОБЛОГА',
+              schedule: 'Активно • Тривога альянсу',
+              desc: 'Під час облоги зомбі заборонено збори та участь у них; поверніть війська з копалень на базу й розгорніть на стіні.',
+            },
+            'seed-marshal-event': {
+              title: 'Подія «Маршал»',
+              tag: 'МАРШАЛ',
+              schedule: 'Підготовка • До старту',
+              desc: 'Проведіть розвідку до початку події для збільшення шкоди та припиніть участь у зборах після отримання нагород.',
+            },
+            'seed-alliance-train': {
+              title: 'Потяг альянсу',
+              tag: 'ПОТЯГ',
+              schedule: 'Розклад • VS та внески',
+              desc: 'Машиніста обирають за очками VS і пожертвами; під час посадки оплатіть усі квитки та оберіть відповідне місце.',
+            },
+          },
+        },
+      };
+
+      const SEED_EVENTS = [
+        {
+          id: 'seed-zombie-siege',
+          isSeeded: true,
+          title: 'حدث حصار الزومبي',
+          type: 'alliance',
+          priority: 'HIGH',
+          tag: 'SIEGE',
+          schedule: 'Active • Alliance Alert',
+          desc: 'عند تفعيل حصار الزومبي يمنع الحشد او المشاركة في الحشود ويرجى اعادة القوات من المناجم الى القاعدة وتفعيل الجنود على السور',
+        },
+        {
+          id: 'seed-marshal-event',
+          isSeeded: true,
+          title: 'حدث المارشال',
+          type: 'alliance',
+          priority: 'ACTIVE',
+          tag: 'MARSHAL',
+          schedule: 'Prep • Before Start',
+          desc: 'يجب الأستطلاع قبل بدأ الحدث ليزداة الضرر وتوقف عن المشاركة في الحشود عند جمع الجوائز',
+        },
+        {
+          id: 'seed-alliance-train',
+          isSeeded: true,
+          title: 'حدث قطار التحالف',
+          type: 'alliance',
+          priority: 'MEDIUM',
+          tag: 'TRAIN',
+          schedule: 'Schedule • VS & Donations',
+          desc: 'يتم اختيار قائد القطار بنائة على نقاط vs وتبرع وعند ركوب القطار يرجى دفع جميع تذاكر الركوب واختيار المقعد المناسب',
+        },
+      ];
+
+      const SEED_EVENT_IDS = new Set(SEED_EVENTS.map((e) => e.id));
+
+      function normalizeEvents(list) {
+        return (Array.isArray(list) ? list : []).map((ev) => {
+          if (ev && SEED_EVENT_IDS.has(ev.id)) {
+            return { ...ev, isSeeded: true, type: 'alliance' };
+          }
+          return ev;
+        });
+      }
+
+      function localizeEvent(ev) {
+        const d = I18N[lang] || I18N.en;
+        const seedDict = d.eventSeedLabels && d.eventSeedLabels[ev.id];
+        if ((ev.isSeeded || SEED_EVENT_IDS.has(ev.id)) && seedDict) {
+          return {
+            ...ev,
+            isSeeded: true,
+            type: 'alliance',
+            title: seedDict.title,
+            tag: seedDict.tag,
+            schedule: seedDict.schedule,
+            desc: seedDict.desc,
+          };
+        }
+        return ev;
+      }
+
+      // Dual-key persistent roster storage
+      function loadRosterSafe() {
+        for (const key of [KEYS.roster, KEYS.rosterBackup]) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          } catch (_) {
+            // Try fallback backup key
+          }
+        }
+        return [];
+      }
+
+      function saveRosterSafe(list) {
+        try {
+          const payload = JSON.stringify(list);
+          localStorage.setItem(KEYS.roster, payload);
+          localStorage.setItem(KEYS.rosterBackup, payload);
+        } catch (_) {
+          // Ignore quota errors
+        }
+      }
+
+      function loadList(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch {
+          return fallback.slice();
+        }
+      }
+
+      let lang = localStorage.getItem(KEYS.lang) || 'ar';
+      if (!I18N[lang]) lang = 'ar';
+      let isAdmin = localStorage.getItem(KEYS.admin) === 'true';
+      let activeEventTab = 'all';
+      let events = normalizeEvents(loadList(KEYS.events, SEED_EVENTS));
+      let players = loadRosterSafe();
+
+      function persist() {
+        try {
+          localStorage.setItem(KEYS.lang, lang);
+          localStorage.setItem(KEYS.admin, String(isAdmin));
+          localStorage.setItem(KEYS.events, JSON.stringify(events));
+        } catch {
+          // Ignore storage errors
+        }
+        saveRosterSafe(players);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, isError = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = `fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl border px-5 py-3 text-sm font-bold shadow-2xl backdrop-blur-md ${
+          isError
+            ? 'border-crimson bg-crimsonDeep/95 text-white'
+            : 'border-gold/45 bg-surface2/95 text-goldSoft'
+        }`;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function openAdminModal() {
+        document.getElementById('adminError').classList.add('hidden');
+        document.getElementById('adminPassword').value = '';
+        const m = document.getElementById('adminModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.getElementById('adminPassword').focus();
+      }
+
+      function closeAdminModal() {
+        const m = document.getElementById('adminModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function guardAdmin() {
+        if (isAdmin) return true;
+        const d = I18N[lang] || I18N.en;
+        showToast(d.toastNeedAdmin, true);
+        openAdminModal();
+        return false;
+      }
+
+      function computeMetrics() {
+        const totalPower = players.reduce((acc, p) => acc + (Number(p.mainPower ?? p.power) || 0), 0);
+        const count = players.length;
+        const avgPower = count > 0 ? totalPower / count : 0;
+        const maxBase = players.reduce((max, p) => Math.max(max, Number(p.baseLevel) || 0), 0);
+        return { totalPower, count, avgPower, maxBase, eventCount: events.length };
+      }
+
+      function applyI18n() {
+        const d = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = d.dir;
+        document.body.dir = d.dir;
+        document.getElementById('langSelect').value = lang;
+
+        const textMap = {
+          navLeadership: d.leadership,
+          navEvents: d.navEvents,
+          navRoster: d.navRoster,
+          navAddSquadLabel: d.addSquad,
+          heroAddSquadBtn: d.addSquad,
+          rosterAddSquadLabel: d.addSquad,
+          adminBtnLabel: isAdmin ? d.adminActive : d.adminLogin,
+          adminStripTitle: d.adminStripTitle,
+          exportJsonBtn: d.exportJson,
+          heroExportBtn: d.exportJson,
+          importJsonLabel: d.importJson,
+          seedEventsBtn: d.seedEvents,
+          clearEventsBtn: d.clearEvents,
+          clearRosterBtn: d.clearRoster,
+          logoutAdminBtn: d.logout,
+          heroBadge: d.heroBadge,
+          heroDesc: d.heroDesc,
+          heroCtaSecondary: d.heroCtaSecondary,
+          heroLeaderLabel: d.heroLeaderLabel,
+          heroModeLabel: d.heroModeLabel,
+          heroModeValue: isAdmin ? d.modeAdmin : d.modeReadOnly,
+          kpiTotalPowerLabel: d.kpiTotalPower,
+          kpiAvgPowerLabel: d.kpiAvgPower,
+          kpiMembersLabel: d.kpiMembers,
+          kpiMaxBaseLabel: d.kpiMaxBase,
+          kpiEventsLabel: d.kpiEvents,
+          eventsTitle: d.eventsTitle,
+          eventsSubtitle: d.eventsSubtitle,
+          addEventBtnLabel: d.addEvent,
+          rosterTitle: d.rosterTitle,
+          rosterSubtitle: d.rosterSubtitle,
+          sortPower: d.sortPower,
+          sortTotal: d.sortTotal,
+          sortBase: d.sortBase,
+          sortName: d.sortName,
+          thPlayer: d.thPlayer,
+          thRank: d.thRank,
+          thBase: d.thBase,
+          thType: d.thType,
+          thMainPower: d.thMainPower,
+          thTotalPower: d.thTotalPower,
+          thProof: d.thProof,
+          thActions: d.thActions,
+          squadModalSubtitle: d.squadModalSubtitle,
+          lblSqName: d.lblSqName,
+          lblSqMainPower: d.lblSqMainPower,
+          lblSqTotalPower: d.lblSqTotalPower,
+          lblSqType: d.lblSqType,
+          lblSqRank: d.lblSqRank,
+          lblSqBase: d.lblSqBase,
+          lblSqShot: d.lblSqShot,
+          cancelSquadBtn: d.cancelBtn,
+          saveSquadBtn: d.saveSquadBtn,
+          footerCopyright: d.footerCopyright,
+          adminModalTitle: d.adminModalTitle,
+          adminPassLabel: d.adminPassLabel,
+          adminError: d.adminError,
+          adminSubmitBtn: d.adminSubmitBtn,
+          lblEvTitle: d.lblEvTitle,
+          lblEvType: d.lblEvType,
+          lblEvPriority: d.lblEvPriority,
+          lblEvTag: d.lblEvTag,
+          lblEvSchedule: d.lblEvSchedule,
+          lblEvDesc: d.lblEvDesc,
+          saveEventBtn: d.saveEventBtn,
+        };
+
+        Object.entries(textMap).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        });
+
+        document.getElementById('heroTitle').innerHTML = d.heroTitle;
+        document.getElementById('rosterSearch').placeholder = d.searchPlaceholder;
+
+        // Squad type select options
+        const sqTypeSelect = document.getElementById('sqType');
+        if (sqTypeSelect && sqTypeSelect.options.length >= 3) {
+          sqTypeSelect.options[0].textContent = d.typeLabels.tank;
+          sqTypeSelect.options[1].textContent = d.typeLabels.air;
+          sqTypeSelect.options[2].textContent = d.typeLabels.missile;
+        }
+
+        // Event type select labels inside modal
+        const evTypeSelect = document.getElementById('evType');
+        if (evTypeSelect && evTypeSelect.options.length >= 2) {
+          evTypeSelect.options[0].textContent = d.tabAlliance;
+          evTypeSelect.options[1].textContent = d.tabGame;
+        }
+
+        const tabLabels = { all: d.tabAll, game: d.tabGame, alliance: d.tabAlliance };
+        document.querySelectorAll('#eventTabsBar .event-tab-btn').forEach((btn) => {
+          const t = btn.dataset.eventTab;
+          btn.textContent = tabLabels[t] || t;
+          const active = t === activeEventTab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('is-active', active);
+          btn.className = `event-tab-btn rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition ${
+            active ? 'is-active bg-crimson text-white shadow' : 'text-gray-300 hover:text-white'
+          }`;
+        });
+
+        document.getElementById('adminStrip').classList.toggle('hidden', !isAdmin);
+        document.getElementById('openAddEventBtn').classList.toggle('hidden', !isAdmin);
+        document.getElementById('openAddEventBtn').classList.toggle('inline-flex', isAdmin);
+        document.getElementById('adminDot').className = `h-2 w-2 rounded-full ${isAdmin ? 'bg-emerald-400' : 'bg-amber-400'}`;
+
+        persist();
+        renderAll();
+      }
+
+      function renderKpis(m) {
+        document.getElementById('kpiTotalPower').textContent = `${m.totalPower.toFixed(1)}M`;
+        document.getElementById('kpiAvgPower').textContent = `${m.avgPower.toFixed(1)}M`;
+        document.getElementById('kpiMembers').textContent = String(m.count);
+        document.getElementById('kpiMaxBase').textContent = String(m.maxBase);
+        document.getElementById('kpiEvents').textContent = String(m.eventCount);
+      }
+
+      function renderEvents() {
+        const d = I18N[lang] || I18N.en;
+        const grid = document.getElementById('eventsGrid');
+        const list = activeEventTab === 'all' ? events : events.filter((e) => e.type === activeEventTab);
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="glass-card col-span-full rounded-2xl p-8 text-center text-sm text-gray-400">${escapeHtml(d.emptyEvents)}</div>`;
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((rawEv) => {
+            const ev = localizeEvent(rawEv);
+            const badge = ev.type === 'game' ? d.tagGame : d.tagAlliance;
+            const urgent = ev.priority === 'HIGH' || ev.priority === 'ACTIVE';
+            return `
+              <article class="glass-card flex flex-col justify-between gap-4 rounded-2xl p-5 ${urgent ? 'border-crimson/40' : ''}">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-extrabold text-goldSoft">${escapeHtml(badge)}</span>
+                      ${ev.tag ? `<span class="rounded-md border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-bold text-gold">${escapeHtml(ev.tag)}</span>` : ''}
+                    </div>
+                    <span class="rounded-md px-2 py-0.5 text-[10px] font-black ${urgent ? 'bg-crimson/25 text-red-200' : 'bg-amber-500/15 text-amber-200'}">${escapeHtml(ev.priority)}</span>
+                  </div>
+                  <h3 class="text-lg font-black text-white">${escapeHtml(ev.title)}</h3>
+                  <p class="text-xs font-bold text-gold">${escapeHtml(ev.schedule)}</p>
+                  <div class="rounded-xl border border-white/10 bg-obsidian/55 p-3">
+                    <p class="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-goldSoft/80">${escapeHtml(d.eventInstructionsLabel)}</p>
+                    <p class="text-sm leading-relaxed text-gray-200">${escapeHtml(ev.desc)}</p>
+                  </div>
+                </div>
+                ${
+                  isAdmin
+                    ? `<div class="flex items-center justify-end gap-2 border-t border-white/10 pt-3">
+                        <button type="button" data-ev-edit="${escapeHtml(ev.id)}" class="rounded-lg border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-bold text-goldSoft hover:bg-gold/20">${escapeHtml(d.edit)}</button>
+                        <button type="button" data-ev-del="${escapeHtml(ev.id)}" class="rounded-lg bg-crimson/20 px-3 py-1 text-xs font-bold text-red-200 hover:bg-crimson hover:text-white">${escapeHtml(d.delete)}</button>
+                      </div>`
+                    : ''
+                }
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderRoster() {
+        const d = I18N[lang] || I18N.en;
+        const tbody = document.getElementById('rosterBody');
+        const q = document.getElementById('rosterSearch').value.trim().toLowerCase();
+        const rankFilter = document.getElementById('rankFilter').value;
+        const sortBy = document.getElementById('rosterSort').value;
+
+        let list = players.filter((p) => {
+          const rankOk = rankFilter === 'ALL' || p.rank === rankFilter;
+          const typeLabel = d.typeLabels[p.squadType] || p.squadType || '';
+          const textOk =
+            !q ||
+            String(p.name || p.nickname || '').toLowerCase().includes(q) ||
+            String(p.rank || '').toLowerCase().includes(q) ||
+            String(typeLabel).toLowerCase().includes(q);
+          return rankOk && textOk;
+        });
+
+        list = list.slice().sort((a, b) => {
+          if (sortBy === 'name') return String(a.name || a.nickname).localeCompare(String(b.name || b.nickname));
+          if (sortBy === 'base') return (Number(b.baseLevel) || 0) - (Number(a.baseLevel) || 0);
+          if (sortBy === 'total') return (Number(b.totalPower) || 0) - (Number(a.totalPower) || 0);
+          return (Number(b.mainPower ?? b.power) || 0) - (Number(a.mainPower ?? a.power) || 0);
+        });
+
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-10 text-center text-sm text-gray-400">${escapeHtml(d.emptyRoster)}</td></tr>`;
+          return;
+        }
+
+        const typeBadgeCls = {
+          tank: 'border-amber-400/40 bg-amber-500/15 text-amber-200',
+          air: 'border-sky-400/40 bg-sky-500/15 text-sky-200',
+          missile: 'border-crimson/50 bg-crimson/20 text-red-200',
+        };
+
+        tbody.innerHTML = list
+          .map((p) => {
+            const name = p.name || p.nickname || '—';
+            const mainPwr = Number(p.mainPower ?? p.power) || 0;
+            const totalPwr = Number(p.totalPower) || mainPwr;
+            const sqType = p.squadType || 'tank';
+            const sqTypeLabel = d.typeLabels[sqType] || sqType;
+            const sqCls = typeBadgeCls[sqType] || 'border-white/15 bg-white/5 text-gray-200';
+
+            return `
+              <tr class="transition hover:bg-white/[0.03]">
+                <td class="px-4 py-3 font-extrabold text-white">${escapeHtml(name)}</td>
+                <td class="px-4 py-3"><span class="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-xs font-black text-goldSoft">${escapeHtml(p.rank || 'R2')}</span></td>
+                <td class="tabular-nums px-4 py-3 font-bold text-gray-200">Lv.${Number(p.baseLevel) || 1}</td>
+                <td class="px-4 py-3"><span class="rounded-md border px-2 py-0.5 text-xs font-bold ${sqCls}">${escapeHtml(sqTypeLabel)}</span></td>
+                <td class="tabular-nums px-4 py-3 font-black text-gold">${mainPwr.toFixed(2)}M</td>
+                <td class="tabular-nums px-4 py-3 font-bold text-white">${totalPwr.toFixed(2)}M</td>
+                <td class="px-4 py-3">
+                  ${
+                    p.shotUrl
+                      ? `<button type="button" data-shot="${escapeHtml(p.shotUrl)}" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-bold text-goldSoft hover:border-gold">${escapeHtml(d.view)}</button>`
+                      : '<span class="text-gray-500">—</span>'
+                  }
+                </td>
+                <td class="px-4 py-3 text-end">
+                  ${
+                    isAdmin
+                      ? `<div class="inline-flex items-center gap-1.5">
+                          <button type="button" data-p-edit="${escapeHtml(p.id)}" class="rounded-lg border border-gold/40 bg-gold/10 px-2.5 py-1 text-xs font-bold text-goldSoft hover:bg-gold/20">${escapeHtml(d.edit)}</button>
+                          <button type="button" data-p-del="${escapeHtml(p.id)}" class="rounded-lg bg-crimson/20 px-2.5 py-1 text-xs font-bold text-red-200 hover:bg-crimson hover:text-white">${escapeHtml(d.delete)}</button>
+                        </div>`
+                      : '<span class="text-xs text-gray-500">—</span>'
+                  }
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        const m = computeMetrics();
+        renderKpis(m);
+        renderEvents();
+        renderRoster();
+      }
+
+      // Unified Squad Modal (Open to ALL players for adding)
+      const squadModal = document.getElementById('squadModal');
+      function openSquadModal(editItem = null) {
+        const d = I18N[lang] || I18N.en;
+        document.getElementById('squadForm').reset();
+        document.getElementById('sqEditId').value = editItem ? editItem.id : '';
+        document.getElementById('squadModalTitle').textContent = editItem ? d.squadModalEditTitle : d.squadModalTitle;
+        document.getElementById('sqName').value = editItem ? editItem.name || editItem.nickname || '' : '';
+        document.getElementById('sqMainPower').value = editItem ? String(editItem.mainPower ?? editItem.power ?? '') : '';
+        document.getElementById('sqTotalPower').value = editItem ? String(editItem.totalPower ?? editItem.mainPower ?? '') : '';
+        document.getElementById('sqType').value = editItem ? editItem.squadType || 'tank' : 'tank';
+        document.getElementById('sqRank').value = editItem ? editItem.rank || 'R2' : 'R2';
+        document.getElementById('sqBase').value = editItem ? String(editItem.baseLevel || 30) : '30';
+
+        const previewWrap = document.getElementById('sqShotPreviewWrap');
+        const previewImg = document.getElementById('sqShotPreview');
+        if (editItem && editItem.shotUrl) {
+          previewImg.src = editItem.shotUrl;
+          previewWrap.classList.remove('hidden');
+        } else {
+          previewImg.src = '';
+          previewWrap.classList.add('hidden');
+        }
+
+        squadModal.classList.remove('hidden');
+        squadModal.classList.add('flex');
+        document.getElementById('sqName').focus();
+      }
+
+      function closeSquadModal() {
+        squadModal.classList.add('hidden');
+        squadModal.classList.remove('flex');
+      }
+
+      ['navAddSquadBtn', 'heroAddSquadBtn', 'rosterAddSquadBtn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => openSquadModal(null));
+      });
+      document.getElementById('closeSquadModal').addEventListener('click', closeSquadModal);
+      document.getElementById('cancelSquadBtn').addEventListener('click', closeSquadModal);
+
+      document.getElementById('sqShot').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        const previewWrap = document.getElementById('sqShotPreviewWrap');
+        const previewImg = document.getElementById('sqShotPreview');
+        if (!file) {
+          previewWrap.classList.add('hidden');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          previewImg.src = String(reader.result || '');
+          previewWrap.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('squadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = I18N[lang] || I18N.en;
+        const editId = document.getElementById('sqEditId').value.trim();
+        if (editId && !guardAdmin()) return;
+
+        const name = document.getElementById('sqName').value.trim();
+        if (!name) return;
+
+        const mainPower = Math.max(0, parseFloat(document.getElementById('sqMainPower').value) || 0);
+        const totalPower = Math.max(0, parseFloat(document.getElementById('sqTotalPower').value) || mainPower);
+        const squadType = ['tank', 'air', 'missile'].includes(document.getElementById('sqType').value)
+          ? document.getElementById('sqType').value
+          : 'tank';
+        const rank = ['R4', 'R3', 'R2', 'R1'].includes(document.getElementById('sqRank').value)
+          ? document.getElementById('sqRank').value
+          : 'R2';
+        const baseLevel = Math.min(35, Math.max(1, parseInt(document.getElementById('sqBase').value, 10) || 1));
+
+        const existing = editId ? players.find((x) => x.id === editId) : null;
+        const file = document.getElementById('sqShot').files?.[0];
+
+        const commitRecord = (shotUrl) => {
+          const record = {
+            id: editId || (crypto.randomUUID ? crypto.randomUUID() : `p-${Date.now()}`),
+            name,
+            mainPower,
+            totalPower,
+            squadType,
+            rank,
+            baseLevel,
+            shotUrl: shotUrl || (existing ? existing.shotUrl : ''),
+            createdAt: existing ? existing.createdAt : new Date().toISOString(),
+          };
+          if (editId) {
+            players = players.map((x) => (x.id === editId ? record : x));
+          } else {
+            players.push(record);
+          }
+          saveRosterSafe(players);
+          renderAll();
+          closeSquadModal();
+          showToast(d.toastSquadSaved);
+        };
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => commitRecord(String(reader.result || ''));
+          reader.readAsDataURL(file);
+        } else {
+          commitRecord('');
+        }
+      });
+
+      // Language selector
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        const nextLang = e.target.value;
+        if (I18N[nextLang]) {
+          lang = nextLang;
+          applyI18n();
+        }
+      });
+
+      // Delegated Event Tab filtering
+      document.getElementById('eventTabsBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.event-tab-btn[data-event-tab]');
+        if (!btn) return;
+        const nextTab = btn.dataset.eventTab;
+        if (!['all', 'game', 'alliance'].includes(nextTab)) return;
+        activeEventTab = nextTab;
+        applyI18n();
+      });
+
+      // Admin controls
+      document.getElementById('adminToggleBtn').addEventListener('click', () => {
+        if (isAdmin) {
+          document.getElementById('adminStrip').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openAdminModal();
+        }
+      });
+
+      document.getElementById('closeAdminModal').addEventListener('click', closeAdminModal);
+
+      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = I18N[lang] || I18N.en;
+        if (document.getElementById('adminPassword').value === ADMIN_PASS) {
+          isAdmin = true;
+          closeAdminModal();
+          applyI18n();
+          showToast(d.toastAdminOn);
+        } else {
+          document.getElementById('adminError').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+        const d = I18N[lang] || I18N.en;
+        isAdmin = false;
+        applyI18n();
+        showToast(d.toastAdminOff);
+      });
+
+      // Event Modal (Admin only)
+      const eventModal = document.getElementById('eventModal');
+      function openEventModal(ev = null) {
+        if (!guardAdmin()) return;
+        const localized = ev ? localizeEvent(ev) : null;
+        const d = I18N[lang] || I18N.en;
+        document.getElementById('eventModalTitle').textContent = localized ? d.evModalEdit : d.evModalAdd;
+        document.getElementById('evId').value = localized ? localized.id : '';
+        document.getElementById('evTitle').value = localized ? localized.title : '';
+        document.getElementById('evType').value = localized ? localized.type : (activeEventTab === 'game' ? 'game' : 'alliance');
+        document.getElementById('evPriority').value = localized ? localized.priority : 'HIGH';
+        document.getElementById('evTag').value = localized ? localized.tag || '' : '';
+        document.getElementById('evSchedule').value = localized ? localized.schedule : '';
+        document.getElementById('evDesc').value = localized ? localized.desc : '';
+        eventModal.classList.remove('hidden');
+        eventModal.classList.add('flex');
+      }
+
+      document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
+      document.getElementById('closeEventModal').addEventListener('click', () => {
+        eventModal.classList.add('hidden');
+        eventModal.classList.remove('flex');
+      });
+
+      document.getElementById('eventForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!guardAdmin()) return;
+        const d = I18N[lang] || I18N.en;
+        const id = document.getElementById('evId').value.trim();
+        const item = {
+          id: id || `ev-${Date.now()}`,
+          isSeeded: false,
+          title: document.getElementById('evTitle').value.trim(),
+          type: document.getElementById('evType').value,
+          priority: document.getElementById('evPriority').value,
+          tag: document.getElementById('evTag').value.trim(),
+          schedule: document.getElementById('evSchedule').value.trim(),
+          desc: document.getElementById('evDesc').value.trim(),
+        };
+        if (id) {
+          events = events.map((x) => (x.id === id ? item : x));
+        } else {
+          events.unshift(item);
+        }
+        persist();
+        renderAll();
+        eventModal.classList.add('hidden');
+        eventModal.classList.remove('flex');
+        showToast(d.toastEventSaved);
+      });
+
+      document.getElementById('seedEventsBtn').addEventListener('click', () => {
+        if (!guardAdmin()) return;
+        const d = I18N[lang] || I18N.en;
+        const customEvents = events.filter((x) => !x.isSeeded && !SEED_EVENT_IDS.has(x.id));
+        const restoredSeeds = SEED_EVENTS.map((x) => ({ ...x, type: 'alliance', isSeeded: true }));
+        events = [...restoredSeeds, ...customEvents];
+        persist();
+        renderAll();
+        showToast(d.toastSeeded);
+      });
+
+      document.getElementById('clearEventsBtn').addEventListener('click', () => {
+        if (!guardAdmin()) return;
+        const d = I18N[lang] || I18N.en;
+        events = [];
+        persist();
+        renderAll();
+        showToast(d.toastCleared);
+      });
+
+      document.getElementById('clearRosterBtn').addEventListener('click', () => {
+        if (!guardAdmin()) return;
+        const d = I18N[lang] || I18N.en;
+        players = [];
+        saveRosterSafe(players);
+        renderAll();
+        showToast(d.toastCleared);
+      });
+
+      // Delegated clicks for events, roster, screenshot
+      document.addEventListener('click', (e) => {
+        const shotUrl = e.target.closest('[data-shot]')?.dataset.shot;
+        if (shotUrl) {
+          document.getElementById('shotModalImg').src = shotUrl;
+          const m = document.getElementById('shotModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          return;
+        }
+
+        const evEditId = e.target.closest('[data-ev-edit]')?.dataset.evEdit;
+        if (evEditId) {
+          if (!guardAdmin()) return;
+          const found = events.find((x) => x.id === evEditId);
+          if (found) openEventModal(found);
+          return;
+        }
+
+        const evDelId = e.target.closest('[data-ev-del]')?.dataset.evDel;
+        if (evDelId) {
+          if (!guardAdmin()) return;
+          const d = I18N[lang] || I18N.en;
+          events = events.filter((x) => x.id !== evDelId);
+          persist();
+          renderAll();
+          showToast(d.toastDeleted);
+          return;
+        }
+
+        const pEditId = e.target.closest('[data-p-edit]')?.dataset.pEdit;
+        if (pEditId) {
+          if (!guardAdmin()) return;
+          const found = players.find((x) => x.id === pEditId);
+          if (found) openSquadModal(found);
+          return;
+        }
+
+        const pDelId = e.target.closest('[data-p-del]')?.dataset.pDel;
+        if (pDelId) {
+          if (!guardAdmin()) return;
+          const d = I18N[lang] || I18N.en;
+          players = players.filter((x) => x.id !== pDelId);
+          saveRosterSafe(players);
+          renderAll();
+          showToast(d.toastDeleted);
+        }
+      });
+
+      document.getElementById('closeShotModal').addEventListener('click', () => {
+        const m = document.getElementById('shotModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      // Filters
+      ['rosterSearch', 'rankFilter', 'rosterSort'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderRoster);
+        document.getElementById(id).addEventListener('change', renderRoster);
+      });
+
+      // JSON Export (allowed for all) & Import (admin-only)
+      function exportBackupJson() {
+        const d = I18N[lang] || I18N.en;
+        const blob = new Blob([JSON.stringify({ alliance: 'PIXA', leader: 'ABANOZ', events, players }, null, 2)], {
+          type: 'application/json',
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pixa-alliance-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(d.toastExported);
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
+      document.getElementById('heroExportBtn').addEventListener('click', exportBackupJson);
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        if (!guardAdmin()) {
+          e.target.value = '';
+          return;
+        }
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const d = I18N[lang] || I18N.en;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (Array.isArray(parsed.events)) events = normalizeEvents(parsed.events);
+            if (Array.isArray(parsed.players)) players = parsed.players;
+            persist();
+            renderAll();
+            showToast(d.toastImported);
+          } catch {
+            showToast(d.toastInvalidJson, true);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSquadModal();
+          closeAdminModal();
+          eventModal.classList.add('hidden');
+          eventModal.classList.remove('flex');
+          const shotModal = document.getElementById('shotModal');
+          shotModal.classList.add('hidden');
+          shotModal.classList.remove('flex');
+        }
+      });
+
+      applyI18n();
+    })();
+  </script>
+</body>
+</html>
